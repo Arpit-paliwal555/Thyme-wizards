@@ -18,7 +18,7 @@ public class UserController {
 
     @GetMapping
     public String index(Model model) {
-        model.addAttribute("users", userService.getUsers());
+        model.addAttribute("users", userService.getAllUsers());
         return "users/list";
     }
 }
