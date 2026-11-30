@@ -1,0 +1,16 @@
+<th:block xmlns:th="http://www.thymeleaf.org">
+    <th th:fragment="header(label)"
+        class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider"
+        th:text="${label}">Column</th>
+    <th th:fragment="action-header" class="px-6 py-3 border-b border-gray-200 bg-gray-50"></th>
+    <td th:fragment="cell(value)"
+        class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500"
+        th:text="${value}">Cell</td>
+    <td th:fragment="primary-cell(value)"
+        class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900"
+        th:text="${value}">Cell</td>
+    <td th:fragment="action-cell(label)"
+        class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
+        <a href="#" class="text-indigo-600 hover:text-indigo-900" th:text="${label}">Edit</a>
+    </td>
+</th:block>

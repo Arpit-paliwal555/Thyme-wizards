@@ -23,40 +23,22 @@
                             <thead>
                             <!-- tag::tr[] -->
                             <tr>
-                                <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-                                    Name
-                                </th>
-                                <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-                                    Gender
-                                </th>
-                                <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-                                    Birthday
-                                </th>
-                                <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-                                    Email
-                                </th>
-                                <th class="px-6 py-3 border-b border-gray-200 bg-gray-50"></th>
+                                <th th:replace="~{fragments/table :: header('Name')}">Name</th>
+                                <th th:replace="~{fragments/table :: header('Gender')}">Gender</th>
+                                <th th:replace="~{fragments/table :: header('Birthday')}">Birthday</th>
+                                <th th:replace="~{fragments/table :: header('Email')}">Email</th>
+                                <th th:replace="~{fragments/table :: action-header}"></th>
                             </tr>
                             <!-- end::tr[] -->
                             </thead>
                             <tbody>
                             <!-- tag::tr-body[] -->
                             <tr class="bg-white" th:each="user : ${users}"> <!--.-->
-                                <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900" th:text="${user.userName.fullName}"> <!--.-->
-                                    Bernard Lane
-                                </td>
-                                <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500" th:text="${user.gender}"> <!--.-->
-                                    MALE
-                                </td>
-                                <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500" th:text="${user.birthday}"> <!--.-->
-                                    2000-01-15
-                                </td>
-                                <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500" th:text="${user.email.asString()}"> <!--.-->
-                                    bernard.lane@gmail.com
-                                </td>
-                                <td class="px-6 py-4 whitespace-no-wrap text-right text-sm leading-5 font-medium">
-                                    <a href="#" class="text-indigo-600 hover:text-indigo-900">Edit</a>
-                                </td>
+                                <td th:replace="~{fragments/table :: primary-cell(${user.userName.fullName})}">Bernard Lane</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.gender})}">MALE</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.birthday})}">2000-01-15</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.email.asString()})}">bernard.lane@gmail.com</td> <!--.-->
+                                <td th:replace="~{fragments/table :: action-cell('Edit')}">Edit</td>
                             </tr>
                             </tbody>
                         </table>
