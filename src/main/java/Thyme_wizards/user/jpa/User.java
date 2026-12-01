@@ -3,28 +3,28 @@ package Thyme_wizards.user.jpa;
 import io.github.wimdeblauwe.jpearl.AbstractEntity;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.Audited;
+import Thyme_wizards.user.Email;
+import Thyme_wizards.user.EmailAttributeConverter;
+import jakarta.persistence.Convert;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "tw_user")
 @Audited.Table(name = "tt_user")
-public class User<UserName, Gender, PhoneNumber> extends AbstractEntity<UserId> {
+public class User extends AbstractEntity<UserId> {
 
     @NotNull
     private UserName userName; //<.>
     @NotNull
-    @Enumerated(EnumType.STRING)
     private Gender gender; //<.>
     @NotNull
     private LocalDate birthday; //<.>
     @NotNull
+    @Convert(converter = EmailAttributeConverter.class)
     private Email email; //<.>
     @NotNull
     private PhoneNumber phoneNumber; //<.>

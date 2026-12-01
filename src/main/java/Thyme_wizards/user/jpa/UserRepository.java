@@ -2,7 +2,8 @@ package Thyme_wizards.user.jpa;
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.repository.PagingAndSortingRepository;
 
 @Transactional(readOnly = true)
-public interface UserRepository extends CrudRepository<User, UserId>, UserRepositoryCustom {
+public interface UserRepository extends CrudRepository<User, UserId>, PagingAndSortingRepository<User, UserId>, UserRepositoryCustom {
 }
