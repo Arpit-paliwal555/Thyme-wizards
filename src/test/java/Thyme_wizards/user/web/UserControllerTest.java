@@ -1,6 +1,7 @@
 package Thyme_wizards.user.web;
 
 import Thyme_wizards.user.UserService;
+import Thyme_wizards.user.UserServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
@@ -19,7 +20,7 @@ class UserControllerTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders
-                .standaloneSetup(new UserController(new UserService()))
+                .standaloneSetup(new UserController(new UserServiceImpl()))
                 .build();
     }
 

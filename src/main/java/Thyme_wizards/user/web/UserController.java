@@ -25,4 +25,5 @@ public class UserController {
                                 @SortDefault("userName.firstName")}) Pageable pageable) { //<.>
         model.addAttribute("users", userService.getUsers(pageable)); //<.>
         return "users/list";
+    }
 }

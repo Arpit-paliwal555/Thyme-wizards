@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class UserServiceTest {
 
-    private final UserService service = new UserService();
+    private final UserService service = new UserServiceImpl();
 
     @Test
     void returnsExpectedDummyUsers() {
