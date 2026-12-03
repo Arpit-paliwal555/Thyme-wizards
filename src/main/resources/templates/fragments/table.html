@@ -1,10 +1,12 @@
 <th:block xmlns:th="http://www.thymeleaf.org">
-    <th th:fragment="header(label)"
+    <th th:fragment="header(label, extraClasses)"
         class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider"
+        th:classappend="${extraClasses}"
         th:text="${label}">Column</th>
     <th th:fragment="action-header" class="px-6 py-3 border-b border-gray-200 bg-gray-50"></th>
-    <td th:fragment="cell(value)"
+    <td th:fragment="cell(value, extraClasses)"
         class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500"
+        th:classappend="${extraClasses}"
         th:text="${value}">Cell</td>
     <td th:fragment="primary-cell(value)"
         class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900"

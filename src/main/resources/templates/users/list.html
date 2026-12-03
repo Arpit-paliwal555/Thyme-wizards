@@ -23,10 +23,10 @@
                             <thead>
                             <!-- tag::tr[] -->
                             <tr>
-                                <th th:replace="~{fragments/table :: header('Name')}">Name</th>
-                                <th th:replace="~{fragments/table :: header('Gender')}">Gender</th>
-                                <th th:replace="~{fragments/table :: header('Birthday')}">Birthday</th>
-                                <th th:replace="~{fragments/table :: header('Email')}">Email</th>
+                                <th th:replace="~{fragments/table :: header('Name', '')}">Name</th>
+                                <th th:replace="~{fragments/table :: header('Gender', 'hidden sm:table-cell')}">Gender</th>
+                                <th th:replace="~{fragments/table :: header('Birthday', 'hidden sm:table-cell')}">Birthday</th>
+                                <th th:replace="~{fragments/table :: header('Email', 'hidden sm:table-cell')}">Email</th>
                                 <th th:replace="~{fragments/table :: action-header}"></th>
                             </tr>
                             <!-- end::tr[] -->
@@ -35,9 +35,9 @@
                             <!-- tag::tr-body[] -->
                             <tr class="bg-white" th:each="user : ${users}"> <!--.-->
                                 <td th:replace="~{fragments/table :: primary-cell(${user.userName.fullName})}">Bernard Lane</td> <!--.-->
-                                <td th:replace="~{fragments/table :: cell(${user.gender})}">MALE</td> <!--.-->
-                                <td th:replace="~{fragments/table :: cell(${user.birthday})}">2000-01-15</td> <!--.-->
-                                <td th:replace="~{fragments/table :: cell(${user.email.asString()})}">bernard.lane@gmail.com</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.gender}, 'hidden sm:table-cell')}">MALE</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.birthday}, 'hidden sm:table-cell')}">2000-01-15</td> <!--.-->
+                                <td th:replace="~{fragments/table :: cell(${user.email.asString()}, 'hidden sm:table-cell')}">bernard.lane@gmail.com</td> <!--.-->
                                 <td th:replace="~{fragments/table :: action-cell('Edit')}">Edit</td>
                             </tr>
                             </tbody>
