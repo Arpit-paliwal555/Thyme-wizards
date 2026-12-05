@@ -21,6 +21,11 @@
               th:object="${user}"
               th:action="@{/users/create}"
               method="post">
+          <div th:if="${#fields.hasAnyErrors()}"
+               class="rounded-md bg-red-50 p-4 text-sm text-red-700"
+               role="alert">
+            Please correct the errors below and try again.
+          </div>
           <div>
             <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
               <!-- tag::gender[] -->
@@ -37,6 +42,7 @@
                            th:value="${possibleGender}"
                            class="mr-1 focus:ring-green-500 h-4 w-4 text-green-500 border-gray-300"
                            th:classappend="${iter.index > 0 ?'ml-4':''}"
+                           th:required="${iter.index == 0}"
                     > <!-- mr-1 transition duration-150 ease-in-out sm:text-sm sm:leading-5 text-green-500 focus:shadow-outline-green-->
                     <label th:for="${'gender-'+possibleGender}"
                            th:text="#{'Gender.'+${possibleGender}}"
@@ -46,6 +52,9 @@
 
                   </th:block>
                 </div>
+                <p th:if="${#fields.hasErrors('gender')}"
+                   th:errors="*{gender}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
               <!-- end::gender[] -->
 
@@ -59,8 +68,12 @@
                   <input id="firstName"
                          type="text"
                          th:field="*{firstName}"
+                         required
                          class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md">
                 </div>
+                <p th:if="${#fields.hasErrors('firstName')}"
+                   th:errors="*{firstName}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
               <!-- end::firstname[] -->
 
@@ -73,8 +86,12 @@
                   <input id="lastName"
                          type="text"
                          th:field="*{lastName}"
+                         required
                          class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md">
                 </div>
+                <p th:if="${#fields.hasErrors('lastName')}"
+                   th:errors="*{lastName}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
 
               <div class="sm:col-span-4">
@@ -86,8 +103,12 @@
                   <input id="email"
                          type="email"
                          th:field="*{email}"
+                         required
                          class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md">
                 </div>
+                <p th:if="${#fields.hasErrors('email')}"
+                   th:errors="*{email}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
               <div class="sm:col-span-4">
                 <label for="phoneNumber" class="block text-sm font-medium leading-5 text-gray-700"
@@ -98,8 +119,13 @@
                   <input id="phoneNumber"
                          type="text"
                          th:field="*{phoneNumber}"
+                         required
+                         pattern="[0-9.() x/+\-]+"
                          class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md">
                 </div>
+                <p th:if="${#fields.hasErrors('phoneNumber')}"
+                   th:errors="*{phoneNumber}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
               <div class="sm:col-span-2"></div>
               <div class="sm:col-span-2">
@@ -112,8 +138,13 @@
                          type="text"
                          th:field="*{birthday}"
                          th:placeholder="#{user.birthday.placeholder}"
+                         required
+                         pattern="\d{4}-\d{2}-\d{2}"
                          class="shadow-sm focus:ring-green-500 focus:border-green-500 block w-full sm:text-sm border-gray-300 rounded-md">
                 </div>
+                <p th:if="${#fields.hasErrors('birthday')}"
+                   th:errors="*{birthday}"
+                   class="mt-1 text-sm text-red-600"></p>
               </div>
             </div>
           </div>
