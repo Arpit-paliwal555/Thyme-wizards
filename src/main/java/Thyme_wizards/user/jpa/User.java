@@ -2,7 +2,13 @@ package Thyme_wizards.user.jpa;
 
 import io.github.wimdeblauwe.jpearl.AbstractEntity;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.Audited;
@@ -18,8 +24,14 @@ import java.time.LocalDate;
 public class User extends AbstractEntity<UserId> {
 
     @NotNull
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "firstName", column = @Column(name = "first_name", nullable = false)),
+            @AttributeOverride(name = "lastName", column = @Column(name = "last_name", nullable = false))
+    })
     private UserName userName; //<.>
     @NotNull
+    @Enumerated(EnumType.STRING)
     private Gender gender; //<.>
     @NotNull
     private LocalDate birthday; //<.>
@@ -27,6 +39,8 @@ public class User extends AbstractEntity<UserId> {
     @Convert(converter = EmailAttributeConverter.class)
     private Email email; //<.>
     @NotNull
+    @Embedded
+    @AttributeOverride(name = "number", column = @Column(name = "phone_number", nullable = false))
     private PhoneNumber phoneNumber; //<.>
 
     protected User() {
@@ -47,6 +61,7 @@ public class User extends AbstractEntity<UserId> {
     }
 
     public User(UserId id) {
+        super(id);
     }
 
     public UserName getUserName() {

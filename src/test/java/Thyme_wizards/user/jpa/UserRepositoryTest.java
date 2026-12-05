@@ -48,7 +48,12 @@ class UserRepositoryTest {
     @Test
     void testSaveUser() {
         UserId id = repository.nextId();
-        repository.save(new User(id));
+        repository.save(new User(id,
+                new UserName("Test", "User"),
+                Gender.MALE,
+                LocalDate.of(2001, Month.FEBRUARY, 17),
+                new Email("test.user@example.com"),
+                new PhoneNumber("202 555 0192")));
 
         entityManager.flush();
         UUID idInDb = jdbcTemplate.queryForObject("SELECT id FROM tw_user", UUID.class); //<.>
