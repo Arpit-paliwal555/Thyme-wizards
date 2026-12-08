@@ -24,7 +24,7 @@
           <div th:if="${#fields.hasAnyErrors()}"
                class="rounded-md bg-red-50 p-4 text-sm text-red-700"
                role="alert">
-            Please correct the errors below and try again.
+            <span th:text="#{form.error.summary}">Please correct the errors below and try again.</span>
           </div>
           <div>
             <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
