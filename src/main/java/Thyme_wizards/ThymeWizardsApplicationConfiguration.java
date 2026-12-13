@@ -3,8 +3,10 @@ package Thyme_wizards;
 
 import io.github.wimdeblauwe.jpearl.InMemoryUniqueIdGenerator;
 import io.github.wimdeblauwe.jpearl.UniqueIdGenerator;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import java.util.UUID;
 
@@ -15,4 +17,12 @@ public class ThymeWizardsApplicationConfiguration {
     public UniqueIdGenerator<UUID> uniqueIdGenerator() {
         return new InMemoryUniqueIdGenerator();
     }
+
+    @Bean
+    public LocalValidatorFactoryBean localValidatorFactoryBean(MessageSource messageSource) { //<.>
+        LocalValidatorFactoryBean bean = new LocalValidatorFactoryBean();
+        bean.setValidationMessageSource(messageSource); //<.>
+        return bean;
+    }
+
 }
