@@ -7,7 +7,7 @@
             Please correct the errors below and try again.
         </span>
         <ul class="mt-2 list-disc list-inside">
-            <li th:each="error : ${#fields.allErrors()}"
+            <li th:each="error : ${#lists.sort(#fields.allErrors().![defaultMessage])}"
                 th:text="${error}">
                 Field error
             </li>
