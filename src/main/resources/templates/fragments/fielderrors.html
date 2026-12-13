@@ -1,0 +1,16 @@
+<th:block xmlns:th="http://www.thymeleaf.org">
+    <div th:fragment="fielderrors"
+         th:if="${#fields.hasAnyErrors()}"
+         class="rounded-md bg-red-50 p-4 text-sm text-red-700"
+         role="alert">
+        <span th:text="#{form.error.summary}">
+            Please correct the errors below and try again.
+        </span>
+        <ul class="mt-2 list-disc list-inside">
+            <li th:each="error : ${#fields.allErrors()}"
+                th:text="${error}">
+                Field error
+            </li>
+        </ul>
+    </div>
+</th:block>
