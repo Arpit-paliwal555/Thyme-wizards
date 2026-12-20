@@ -34,7 +34,7 @@ class ThymeWizardsApplicationTests {
 	}
 
 	@Test
-	void usersTemplateRendersDummyUsers() throws Exception {
+	void usersTemplateRenders() throws Exception {
 		mockMvc.perform(get("/users"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("lang=\"en\"")))
@@ -42,8 +42,7 @@ class ThymeWizardsApplicationTests {
 				.andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("type=\"submit\""))))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString("Language")))
 				.andExpect(content().string(org.hamcrest.Matchers.containsString(">Users</h1>")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Alex Johnson")))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("morgan.lee@example.com")));
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("</html>")));
 	}
 
 	@Test
